@@ -1,67 +1,59 @@
-
 # Text Mining: Product Classification and Clustering
 
-## Overview
+## Project Overview
 
-This project explores **supervised** and **unsupervised** text mining techniques on the **PriceRunner Aggregate** dataset. Product titles are transformed into numerical features using **TF-IDF** and analyzed through **classification** and **clustering** to automatically categorize products and discover hidden patterns in unlabeled data. :contentReference[oaicite:0]{index=0}
-
-## Project Tasks
-
-### 1. Text Classification
-A supervised learning approach to predict product categories from product titles.
-
-- Text preprocessing and cleaning
-- TF-IDF feature extraction
-- Logistic Regression
-- Random Forest
-- Performance evaluation using Accuracy, Precision, Recall, F1-score, and Confusion Matrix
-
-### 2. Text Clustering
-An unsupervised learning approach to group similar product titles without using labels.
-
-- Text preprocessing
-- TF-IDF vectorization
-- K-Means clustering
-- Cluster visualization using Truncated SVD
-- Evaluation using Silhouette Score and qualitative cluster analysis :contentReference[oaicite:1]{index=1}
+A Text Mining coursework project at the University of Milano-Bicocca (MSc Data Science), applying supervised and unsupervised machine learning to e-commerce product titles.
 
 ## Dataset
 
-- **PriceRunner Aggregate Dataset**
-- **35,311** product titles
-- **10 product categories**, including CPUs, Mobile Phones, TVs, Cameras, Microwaves, Dishwashers, Washing Machines, Fridges, Freezers, and Fridge Freezers. :contentReference[oaicite:2]{index=2}
+The [PriceRunner Aggregate dataset](https://archive.ics.uci.edu/dataset/837/product+classification+and+clustering) contains **35,311 product records across 10 categories**. Product titles are represented using TF-IDF with unigrams and bigrams.
 
-## Technologies Used
+Source: UCI Machine Learning Repository. Dataset license: CC BY 4.0.
 
-- Python
-- Pandas
-- Scikit-learn
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
+## Task 1 – Text Classification
 
-## Results
+Product categories are predicted using Logistic Regression and Random Forest with a stratified 80/20 train-test split.
 
-- **Classification:** Logistic Regression and Random Forest achieved approximately **95% accuracy**, demonstrating strong performance for automated product categorization.
-- **Clustering:** K-Means identified meaningful product groups, providing insights into the underlying structure of the dataset despite the challenges of high-dimensional text data. :contentReference[oaicite:3]{index=3}
+| Model | Accuracy | Weighted F1-score |
+|---|---:|---:|
+| Logistic Regression | 95.46% | 0.95 |
+| Random Forest | 95.40% | 0.95 |
 
-## Repository Structure
+### Confusion Matrices
 
-```text
-Text-Mining-Project/
-│
-├── README.md
-├── text_classification.ipynb
-├── text_clustering.ipynb
-└── Project Report.pdf
-```
+| Logistic Regression | Random Forest |
+|:---:|:---:|
+| <img src="results/logistic_regression_confusion_matrix.png" width="300"> | <img src="results/random_forest_confusion_matrix.png" width="300"> |
+
+Both models perform well, with most errors occurring between similar appliance categories.
+
+## Task 2 – Text Clustering
+
+K-Means groups product titles using TF-IDF features. Cluster counts from 2 to 20 are evaluated using silhouette scores and inertia. Truncated SVD provides a two-dimensional visualization.
+
+The selected 10-cluster model achieved a silhouette score of **0.0356** (10 initializations), indicating weak cluster separation. The earlier cluster-count experiment achieved 0.0262 at k = 10 using `n_init="auto"`.
+
+### Clustering Visualizations
+
+| Silhouette Score Analysis | Product Title Clusters |
+|:---:|:---:|
+| <img src="results/silhouette_scores.png" width="300"> | <img src="results/product_title_clusters.png" width="300"> |
+
+## Technologies
+
+Python · Pandas · NumPy · Scikit-learn · Matplotlib · Seaborn · Jupyter
 
 ## How to Run
 
-1. Clone the repository.
-2. Install the required Python libraries.
-3. Open the notebooks in Jupyter Notebook or VS Code.
-4. Run `text_classification.ipynb` for the classification task.
-5. Run `text_clustering.ipynb` for the clustering task.
+From the repository root:
 
+```bash
+pip install -r requirements.txt
+jupyter lab
+```
+
+Run [text_classification.ipynb](text_classification.ipynb) and [text_clustering.ipynb](text_clustering.ipynb). The dataset is located in `data/pricerunner_aggregate.csv`.
+
+## Project Report
+
+[Read the full project report](Project_Report.pdf) for methodology, evaluation, limitations and future directions.
